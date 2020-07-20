@@ -31,11 +31,11 @@ Use the endpoint {{url}}/api/v1/test/testing that generates 30 documents to be l
 The report must also be generated and uploaded to DGI.
 
 1. Start test addendum
-    1. Check in the company table that the DGI is (RUT: 214844360018) and that the electronic_sender field is true.
+    1. Check in the company table that the DGI is (RUT: 214844360018) and that the _emisor_electronico_ field is true.
     1. Run the exchange endpoint {{url}}/api/v1/pruebas/intercambio.
     1. Wait a few minutes.
     1. Run the endpoint to consult the answers to the DGI.
-    1. Go to the database to the table "sobre_emitido" column "xml_empresa" copy and paste into a file. Do the same with "xml_dgi" from the same table.
+    1. Go to the database to the table _sobre_emitido_ column _xml_empresa_ copy and paste into a file. Do the same with _xml_dgi_ from the same table.
 
 1. Initiation of information exchange tests
 
