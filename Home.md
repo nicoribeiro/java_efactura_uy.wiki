@@ -11,7 +11,7 @@ DGI will send the information by email.
     1. Go to the URL https://www.efactura.dgi.gub.uy/Testing/inicio-testing?es
     1. To complete this phase, 50 receipts of each type, invoice, eticket, credit and debit note must be sent to DGI.
 Once this stage has been completed, the approval user must be managed, similar to step 1, but selecting the Approval role.
-    1. Use Postman to invoke the endpoint {{url}}}/api/v1/test/testing that automatically generates the receipts and sends them to DGI.
+    1. Use [Postman](https://www.postman.com/) to invoke the endpoint {{url}}}/api/v1/test/testing that automatically generates the receipts and sends them to DGI.
 You can see the documents sent in DGI
 https://www.efactura.dgi.gub.uy/Testing/testing-consultas-envios-realizados?es
 
