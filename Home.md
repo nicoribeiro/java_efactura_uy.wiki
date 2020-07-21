@@ -1,6 +1,8 @@
-# Testing and homologation
+# Stages of integration to electronic invoicing
 
-## Testing
+## Testing and homologation
+
+### Testing
 1. Request testing user
     1. Access to DGI online services
 https://servicios.dgi.gub.uy/ServiciosEnLinea/PrincipalServiciosEnLinea
@@ -10,12 +12,13 @@ DGI will send the information by email.
 1. Start of the testing phase
     1. Go to the URL https://www.efactura.dgi.gub.uy/Testing/inicio-testing?es
     1. To complete this phase, 50 receipts of each type, invoice, eticket, credit and debit note must be sent to DGI.
-Once this stage has been completed, the approval user must be managed, similar to step 1, but selecting the Approval role.
-    1. Use [Postman](https://www.postman.com/) to invoke the endpoint {{url}}}/api/v1/test/testing that automatically generates the receipts and sends them to DGI.
+Once this stage has been completed, the approval user must be managed, similar to step 1, but selecting the Homologation role.
+    1. Use a software like [Postman](https://www.postman.com/) to invoke the endpoint {{url}}}/api/v1/test/testing that automatically generates the documents (invoices, etc.) and sends them to DGI.
 You can see the documents sent in DGI
 https://www.efactura.dgi.gub.uy/Testing/testing-consultas-envios-realizados?es
+    1. Finally, a daily report must be generated that informs about the documents issued during the day, as well as the amounts per type of receipt. This daily report must be correctly processed by DGI.
 
-## Homologation
+### Homologation
 
 1. Start of the approval phase
     1. Go to URL https://www.efactura.dgi.gub.uy/Certificacion/inicio-homologacion?es
@@ -26,16 +29,16 @@ Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertifi
 Use the endpoint {{url}}/api/v1/empresa/<rut_number>/reporteDiario/<yyyymmdd>?cantReportes=1 to generate the report. 
 
 1. Start simulation tests
-The documents (CFE) must be deleted from the database and the CAE must be loaded.
-Use the endpoint {{url}}/api/v1/test/testing that generates 30 documents to be loaded in the DGI site.
-The report must also be generated and uploaded to DGI.
+    1. The documents (CFE) must be deleted from the database and the CAE must be loaded.
+    1. Use the endpoint {{url}}/api/v1/test/testing that generates 30 documents to be loaded in the DGI site.
+    1. The daily report must also be generated and uploaded to DGI.
 
 1. Start test addendum
     1. Check in the company table that the DGI is (RUT: 214844360018) and that the _emisor_electronico_ field is true.
     1. Run the exchange endpoint {{url}}/api/v1/pruebas/intercambio.
     1. Wait a few minutes.
-    1. Run the endpoint to consult the answers to the DGI.
-    1. Go to the database to the table _sobre_emitido_ column _xml_empresa_ copy and paste into a file. Do the same with _xml_dgi_ from the same table.
+    1. Run the endpoint to request the status of the documents sent to DGI. {{url}}/api/v1/empresa/<rut_number>/resultados/<yyyymmdd>
+    1. Go to the database to the table _sobre_emitido_ column _xml_empresa_ and copy and paste it into a file. Do the same with _xml_dgi_ from the same table. Those file must be uploaded in the DGI site.
 
 1. Initiation of information exchange tests
 
@@ -53,3 +56,19 @@ These files must be uploaded to DGI to pass the test.
 1. Acceptance of declaration of compliance
 
 In this last step you have to read and accept the declaration. 
+
+Once the homologation stage has been completed, the DGI issues a resolution and notifies the applicant that it authorizes him to operate as an electronic issuer for certified CFE's, and enables him to start generating legally valid CFE's as of the date indicated in the resolution.
+
+In addition, DGI will register the company in the payroll of companies operating in the Electronic Invoicing System.
+
+## Production
+
+On the first day of the month following the issuance of the Resolution the Company will be operating as an Electronic Receiver and will have a maximum of 120 days to become an Electronic Issuer. This period is called the transition period.
+
+### Transition period
+
+During the transition period, the Company can issue invoices with the old (non-electronic) billing system and thus be able to use the existing invoices in its possession.
+
+In case you need new receipts, you will have to request documents in transition that will have as their expiration date the foreseen term to enter as an electronic issuer. These documents are requested with a special type called type H.
+
+At the end of the transition period, the only printed documentation that the Company may request is the CFC or Contingency Tax Receipts.
