@@ -13,20 +13,22 @@ DGI will send the information by email.
     1. Go to the URL https://www.efactura.dgi.gub.uy/Testing/inicio-testing?es
     1. To complete this phase, 50 receipts of each type, invoice, eticket, credit and debit note must be sent to DGI.
 Once this stage has been completed, the approval user must be managed, similar to step 1, but selecting the Homologation role.
-    1. Use a software like [Postman](https://www.postman.com/) to invoke the endpoint {{url}}}/api/v1/test/testing that automatically generates the documents (invoices, etc.) and sends them to DGI.
+    1. Use a software like [Postman](https://www.postman.com/) to invoke the endpoint POST {{url}}}/api/v1/test/testing that automatically generates the documents (invoices, etc.) and sends them to DGI.
 You can see the documents sent in DGI
 https://www.efactura.dgi.gub.uy/Testing/testing-consultas-envios-realizados?es
-    1. Finally, a daily report must be generated that informs about the documents issued during the day, as well as the amounts per type of receipt. This daily report must be correctly processed by DGI.
+    1. Wait 10 minutes and check for the result of the documents using GET {{url}}/api/v1/empresa/{{RUT}}/resultados/{{date}} 
+    1. Generate daily report that informs about the documents issued during the day using POST {{url}}/api/v1/empresa/{{RUT}}/reporteDiario/{{date}} 
+    1. Process the Daily report at DGI testing environment, check that result is "procesado", if there's any error result would be "en Gestion".
 
 ### Homologation
 
 1. Start of the approval phase
     1. Go to URL https://www.efactura.dgi.gub.uy/Certificacion/inicio-homologacion?es
-    1. Use the endpoint {{url}}/api/v1/test/homologacion
+    1. Use the endpoint POST {{url}}/api/v1/test/homologacion with the documents you selected at DGI page.
 The endpoint generates all the receipts to be uploaded to DGI, the receipts generated must be uploaded one by one.
 Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es to load them.
     1. The report must be generated and sent to be uploaded as well.
-Use the endpoint {{url}}/api/v1/empresa/<rut_number>/reporteDiario/<yyyymmdd>?cantReportes=1 to generate the report. 
+Use the endpoint POST {{url}}/api/v1/empresa/{{RUT}}/reporteDiario/{{date}} to generate the report. 
 
 1. Start simulation tests
     1. The documents (CFE) must be deleted from the database and the CAE must be loaded.
