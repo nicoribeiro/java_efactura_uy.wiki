@@ -22,7 +22,8 @@ https://www.efactura.dgi.gub.uy/Testing/testing-consultas-envios-realizados?es
 
 ### Homologation
 
-1. Start of the approval phase
+1. Documents tests
+    1. Preparation for test: truncate the CFE, sobre_emitido tables at the database.
     1. Go to URL https://www.efactura.dgi.gub.uy/Certificacion/inicio-homologacion?es
     1. Use the endpoint POST {{url}}/api/v1/test/homologacion with the documents you selected at DGI page.
 The endpoint generates all the receipts to be uploaded to DGI, the receipts generated must be uploaded one by one.
@@ -30,12 +31,12 @@ Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertifi
     1. The report must be generated and sent to be uploaded as well.
 Use the endpoint POST {{url}}/api/v1/empresa/{{RUT}}/reporteDiario/{{date}} to generate the report. 
 
-1. Start simulation tests
+1. Simulation tests
     1. The documents (CFE) must be deleted from the database and the CAE must be loaded.
     1. Use the endpoint {{url}}/api/v1/test/testing that generates 30 documents to be loaded in the DGI site.
     1. The daily report must also be generated and uploaded to DGI.
 
-1. Start test addendum
+1. Addendum tests
     1. Check in the company table that the DGI is (RUT: 214844360018) and that the _emisor_electronico_ field is true.
     1. Run the exchange endpoint {{url}}/api/v1/pruebas/intercambio.
     1. Wait a few minutes.
