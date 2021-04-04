@@ -26,10 +26,11 @@ https://www.efactura.dgi.gub.uy/Testing/testing-consultas-envios-realizados?es
     1. Preparation for test: truncate the CFE, sobre_emitido tables at the database.
     1. Go to URL https://www.efactura.dgi.gub.uy/Certificacion/inicio-homologacion?es
     1. Use the endpoint POST {{url}}/api/v1/test/homologacion with the documents you selected at DGI page.
-The endpoint generates all the receipts to be uploaded to DGI, the receipts generated must be uploaded one by one.
-Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es to load them.
-    1. The report must be generated and sent to be uploaded as well.
-Use the endpoint POST {{url}}/api/v1/empresa/{{RUT}}/reporteDiario/{{date}} to generate the report. 
+The endpoint generates all the envelopes to be uploaded to DGI, folder to save the files is passed using "Output" at the body of the call.
+Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es an upload one by one all the XML envelopes.
+    1. Use the endpoint GET {{url}}/api/v1/empresa/{{RUT}}/resultados/{{date}} to fetch all the CFE results.
+    1. Generate the daily report using endpoint POST {{url}}/api/v1/empresa/{{RUT}}/reporteDiario/{{date}} folder to save the file is passed using "Output" at the body of the call.
+    1. Upload daily report to DGI. 
 
 1. Simulation tests
     1. The documents (CFE) must be deleted from the database and the CAE must be loaded.
