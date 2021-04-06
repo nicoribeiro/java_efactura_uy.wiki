@@ -27,7 +27,7 @@ https://www.efactura.dgi.gub.uy/Testing/testing-consultas-envios-realizados?es
     1. Go to URL https://www.efactura.dgi.gub.uy/Certificacion/inicio-homologacion?es
     1. Use the endpoint POST {{url}}/api/v1/test/homologacion with the documents you selected at DGI page.
 The endpoint generates all the envelopes and save the files at the "Output" folder passed at the body of the call.
-    1. Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es an upload one by one all the XML envelopes.
+    1. Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es an upload one by one all the XML envelopes (files named "sobreDgi_XXXXXXXX.xml").
     1. Use the endpoint GET {{url}}/api/v1/empresa/{{RUT}}/resultados/{{date}} to fetch all the CFE results.
     1. Generate the daily report using endpoint POST {{url}}/api/v1/empresa/{{RUT}}/reporteDiario/{{date}} folder to save the file is passed using "Output" at the body of the call.
     1. Upload daily report to DGI. 
@@ -36,19 +36,18 @@ The endpoint generates all the envelopes and save the files at the "Output" fold
     1. Preparation for test: truncate the "CFE", "sobre_emitido" and "reporte_diario" tables at the database.
     1. Use the endpoint {{url}}/api/v1/test/testing to generate 5 documents of each type (use only non contingency types).
 The endpoint generates all the envelopes and save the files at the "Output" folder passed at the body of the call.
-    1. Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es an upload one by one all the XML envelopes.
+    1. Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es an upload one by one all the XML envelopes (files named "sobreDgi_XXXXXXXX.xml").
     1. Use the endpoint GET {{url}}/api/v1/empresa/{{RUT}}/resultados/{{date}} to fetch all the CFE results.
     1. Generate the daily report using endpoint POST {{url}}/api/v1/empresa/{{RUT}}/reporteDiario/{{date}} folder to save the file is passed using "Output" at the body of the call.
     1. Upload daily report to DGI. 
 
 1. Addendum tests
     1. Check in the company table that the DGI is (RUT: 214844360018) and that the _emisor_electronico_ field is true.
-    1. Run the exchange endpoint {{url}}/api/v1/pruebas/intercambio.
-    1. Wait a few minutes.
-    1. Run the endpoint to request the status of the documents sent to DGI. {{url}}/api/v1/empresa/<rut_number>/resultados/<yyyymmdd>
-    1. Go to the database to the table _sobre_emitido_ column _xml_empresa_ and copy and paste it into a file. Do the same with _xml_dgi_ from the same table. Those file must be uploaded in the DGI site.
+    1. Use the endpoint {{url}}/api/v1/pruebas/intercambio to generate both envelopes.
+The endpoint generates all the envelopes and save the files at the "Output" folder passed at the body of the call.
+    1. Upload both "sobreDgi_XXXXXXXX.xml" and "Sob_{{RUT}}_{{date}}_{{id}}.xml" to DGI
 
-1. Initiation of information exchange tests
+1. Information exchange tests
 
     1. For this stage you must have a mailbox where you will receive the electronic documents for the company to be approved.
 The email connection data must be configured for the company, using IMAP protocol.
