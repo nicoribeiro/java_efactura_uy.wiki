@@ -23,19 +23,23 @@ https://www.efactura.dgi.gub.uy/Testing/testing-consultas-envios-realizados?es
 ### Homologation
 
 1. Documents tests
-    1. Preparation for test: truncate the CFE, sobre_emitido tables at the database.
+    1. Preparation for test: truncate the "CFE" and "sobre_emitido" tables at the database.
     1. Go to URL https://www.efactura.dgi.gub.uy/Certificacion/inicio-homologacion?es
     1. Use the endpoint POST {{url}}/api/v1/test/homologacion with the documents you selected at DGI page.
-The endpoint generates all the envelopes to be uploaded to DGI, folder to save the files is passed using "Output" at the body of the call.
-Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es an upload one by one all the XML envelopes.
+The endpoint generates all the envelopes and save the files at the "Output" folder passed at the body of the call.
+    1. Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es an upload one by one all the XML envelopes.
     1. Use the endpoint GET {{url}}/api/v1/empresa/{{RUT}}/resultados/{{date}} to fetch all the CFE results.
     1. Generate the daily report using endpoint POST {{url}}/api/v1/empresa/{{RUT}}/reporteDiario/{{date}} folder to save the file is passed using "Output" at the body of the call.
     1. Upload daily report to DGI. 
 
 1. Simulation tests
-    1. The documents (CFE) must be deleted from the database and the CAE must be loaded.
-    1. Use the endpoint {{url}}/api/v1/test/testing that generates 30 documents to be loaded in the DGI site.
-    1. The daily report must also be generated and uploaded to DGI.
+    1. Preparation for test: truncate the "CFE", "sobre_emitido" and "reporte_diario" tables at the database.
+    1. Use the endpoint {{url}}/api/v1/test/testing to generate 5 documents of each type (use only non contingency types).
+The endpoint generates all the envelopes and save the files at the "Output" folder passed at the body of the call.
+    1. Go to the URL https://www.efactura.dgi.gub.uy/Certificacion/CertificacionCertificacion?es an upload one by one all the XML envelopes.
+    1. Use the endpoint GET {{url}}/api/v1/empresa/{{RUT}}/resultados/{{date}} to fetch all the CFE results.
+    1. Generate the daily report using endpoint POST {{url}}/api/v1/empresa/{{RUT}}/reporteDiario/{{date}} folder to save the file is passed using "Output" at the body of the call.
+    1. Upload daily report to DGI. 
 
 1. Addendum tests
     1. Check in the company table that the DGI is (RUT: 214844360018) and that the _emisor_electronico_ field is true.
