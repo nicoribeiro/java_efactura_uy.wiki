@@ -49,16 +49,17 @@ The endpoint generates all the envelopes and save the files at the "Output" fold
 
 1. Information exchange tests
 
-    1. For this stage you must have a mailbox where you will receive the electronic documents for the company to be approved.
-The email connection data must be configured for the company, using IMAP protocol.
-You must also enter the DGI email address (search in the company table by DGI 219999830019) so that it is known, that is, to be able to receive the file that would be sent to DGI.
-    1. From DGI you must download 2 envelopes, one with invalid format and another one valid.
-These files must be attached (separately) and sent by email to the mailbox configured for reception.
-In the mailbox configured for CFE reception, 3 files will be received:
+    1. Preparation for test: For this stage you must have a mailbox where you can receive/send emails.
+The email connection data must be configured for the company, using IMAP protocol. If you haven't set the mailbox use the enspoint PUT {{url}}/api/v1/empresa/{{RUT}} to set "mailRecepcion", userRecepcion, "hostRecepcion", "passRecepcion" and "puertoRecepcion".
+Configure DGI email address (search in the company table by DGI 219999830019) to an address of your control, later you will receive files that must be uploaded to DGI. Check that mail.log=false and responderAutomaticamenteCFE=true at application.conf
+    1. Download from DGI 2 envelopes, one with valid format and another with invalid format.
+    1. Send 2 emails (from any email you have) to "mailRecepcion", one with the valid format, the other one with the invalid format.
+    1. Process Incoming Emails using endpoint POST {{url}}/api/v1/empresa/{{RUT}}/emailEntrantes?accion=POLL
+    1. Check the mailbox configured for CFE reception, 3 files should be received:
     * Response message to the envelope with valid format
-    * Receipt response message
-    * Response to Invalid Formatted Envelope
-These files must be uploaded to DGI to pass the test.
+    * Result of processing the CFE inside the envelope
+    * Response message to the envelope with invalid format
+    1. Upload the files to DGI to pass the test.
 
 1. Acceptance of declaration of compliance
 
